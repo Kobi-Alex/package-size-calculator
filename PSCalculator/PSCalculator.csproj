@@ -8,4 +8,39 @@
     <UseWPF>true</UseWPF>
   </PropertyGroup>
 
+  <ItemGroup>
+    <None Remove="Assets\Fonts\Montserrat\Montserrat-Bold.ttf" />
+    <None Remove="Assets\Fonts\Montserrat\Montserrat-Light.ttf" />
+    <None Remove="Assets\Fonts\Montserrat\Montserrat-LightItalic.ttf" />
+    <None Remove="Assets\Fonts\Montserrat\Montserrat-Medium.ttf" />
+    <None Remove="Assets\Fonts\Montserrat\Montserrat-Regular.ttf" />
+    <None Remove="Assets\Fonts\Montserrat\Montserrat-SemiBold.ttf" />
+    <None Remove="Assets\Fonts\Montserrat\Montserrat-Thin.ttf" />
+    <None Remove="Assets\Images\Box_Model.png" />
+    <None Remove="Assets\Images\Item_Model.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\Fonts\Montserrat\Montserrat-Bold.ttf" />
+    <Resource Include="Assets\Fonts\Montserrat\Montserrat-Light.ttf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Content Include="Assets\Fonts\Montserrat\Montserrat-LightItalic.ttf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Page Include="App.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\Fonts\Montserrat\Montserrat-Medium.ttf" />
+    <Resource Include="Assets\Fonts\Montserrat\Montserrat-Regular.ttf" />
+    <Resource Include="Assets\Fonts\Montserrat\Montserrat-SemiBold.ttf" />
+    <Resource Include="Assets\Fonts\Montserrat\Montserrat-Thin.ttf" />
+    <Resource Include="Assets\Images\Box_Model.png" />
+    <Resource Include="Assets\Images\Item_Model.png" />
+  </ItemGroup>
+
 </Project>

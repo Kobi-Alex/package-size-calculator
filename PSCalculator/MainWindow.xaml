@@ -4,9 +4,30 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:PSCalculator"
+        xmlns:components="clr-namespace:PSCalculator.Components"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        
+        Title="Shipsize Calculator" 
+        Height="340" Width="560"
+        MinHeight="340" MinWidth="540"
+        MaxWidth="540" MaxHeight="650"
+        WindowStartupLocation="CenterScreen"
+        Background="#ECEDF1"
+        SizeToContent="Height">
 
+    <Grid Margin="30 0">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!--Input form for the size and weight of the part to be shipped-->
+        <components:ImputForm Height="320" />
+        
+        <!--Weight and size of the part to be shipped form-->
+        <components:PackageDetails Grid.Row="1"/>
+        
     </Grid>
+    
 </Window>

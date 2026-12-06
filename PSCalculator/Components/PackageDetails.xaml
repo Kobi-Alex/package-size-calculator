@@ -1,0 +1,136 @@
+﻿<UserControl x:Class="PSCalculator.Components.PackageDetails"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:PSCalculator.Components"
+              
+             mc:Ignorable="d"
+ 
+             d:DesignHeight="300" 
+             d:DesignWidth="520">
+
+    <Grid Margin="0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!--#region Package Details -->
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="1.4*"/>
+            </Grid.ColumnDefinitions>
+            
+            
+            <!--Box's schima-->
+            <Border Grid.Column="0" Margin="0 50">
+                <Image Source="pack://application:,,,/PSCalculator;component/Assets/Images/Box_Model.png" 
+                       Height="130"
+                       VerticalAlignment="Center"
+                       HorizontalAlignment="Left"/>
+            </Border>
+
+
+            <!--Calculated package results-->
+            <Grid Grid.Column="1" Margin="10 0 0 0">
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!--Title -->
+                <TextBlock Grid.Row="0"
+                           Margin="0 20 0 30"
+                           Text="Calculated package"
+                           FontSize="16"
+                           FontFamily="{StaticResource MontserratLight}">
+
+                </TextBlock>
+
+                <Grid Grid.Row="1">
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0"
+                                Margin="0">
+
+                        <TextBlock Text="package size:" 
+                                   FontSize="10" 
+                                   Foreground="#2E2E2E"
+                                   Margin="0 0 0 8"/>
+
+                        <TextBlock Text="package cubic volume:" 
+                                   FontSize="10" 
+                                   Foreground="#2E2E2E"
+                                   Margin="0 0 0 8"/>
+
+                        <TextBlock Text="per-side tolerance:" 
+                                   FontSize="10" 
+                                   Foreground="#2E2E2E"
+                                   Margin="0 0 0 8"/>
+
+                        <TextBlock Text="UPS shipping tier:" 
+                                   FontSize="10" 
+                                   Foreground="#2E2E2E"
+                                   Margin="0 0 0 8"/>
+
+                        <TextBlock Text="additional hundling:" 
+                                   FontSize="10" 
+                                   Foreground="#2E2E2E"
+                                   Margin="0 0 0 8"/>
+
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1"
+                                Margin="0,0,20,0">
+
+                        <TextBlock Text="23 x 23 x 23 in" 
+                                   FontSize="10" 
+                                   Foreground="#2E2E2E"
+                                   Margin="0 0 0 8"/>
+
+                        <TextBlock Text="1233 cu in" 
+                                   FontSize="10" 
+                                   Foreground="#2E2E2E"
+                                   Margin="0 0 0 8"/>
+
+                        <TextBlock Text="2 in" 
+                                   FontSize="10" 
+                                   Foreground="#2E2E2E"
+                                   Margin="0 0 0 8"/>
+
+                        <TextBlock Text="Large package" 
+                                   FontSize="10" 
+                                   Foreground="#2E2E2E"
+                                   Margin="0 0 0 8"/>
+
+                        <TextBlock Text="Does not apply" 
+                                   FontSize="10" 
+                                   Foreground="#2E2E2E"
+                                   Margin="0 0 0 8"/>
+
+                    </StackPanel>
+
+                </Grid>
+            </Grid>
+        </Grid>
+
+        
+        <TextBlock Grid.Row="1"
+                   Text="*In this case please use calculated UPS shipping type of tier according to package size 23x20x20 in"
+                   Margin="20 0"
+                   TextWrapping="Wrap"
+                   FontFamily="{StaticResource MontserratLight}"
+                   FontSize="10">
+            
+        </TextBlock>
+
+    </Grid>
+    
+</UserControl>
