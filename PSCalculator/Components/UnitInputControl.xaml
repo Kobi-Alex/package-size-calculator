@@ -4,6 +4,8 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:PSCalculator.Components"
+             xmlns:Behavior="clr-namespace:PSCalculator.Behaviors"
+             
              mc:Ignorable="d" 
              
              d:DesignHeight="23" 
@@ -11,7 +13,7 @@
 
     <Border BorderBrush="#E7E7E7"
             BorderThickness="1"
-            CornerRadius="6"
+            CornerRadius="5"
             Background="White">
 
         <Grid>
@@ -35,25 +37,27 @@
 
             <!--Separator-->
             <Rectangle Grid.Column="1"
-                           Width="1"
-                           Height="13"
-                           RadiusX="0.5"
-                           RadiusY="0.5"
-                           Fill="#E7E7E7"
-                           Margin="0 0"/>
+                       Width="1"
+                       Height="13"
+                       RadiusX="0.5"
+                       RadiusY="0.5"
+                       Fill="#E7E7E7"
+                       Margin="0 0"/>
 
             <!--Input Box-->
             <TextBox x:Name="InputBox"
-                         Grid.Column="2"
-                         Text="{Binding Value, RelativeSource={RelativeSource AncestorType=UserControl}, UpdateSourceTrigger=PropertyChanged}"
-                         Background="Transparent"
-                         VerticalAlignment="Center"
-                         HorizontalAlignment="Right"
-                         BorderThickness="0"
-                         FontSize="13"
-                         FontFamily="{DynamicResource MontserratRegular}"
-                         Foreground="#0B0A0A"
-                         Padding="6 0"/>
+                     Grid.Column="2"
+                     Text="{Binding Value, RelativeSource={RelativeSource AncestorType=UserControl}, UpdateSourceTrigger=LostFocus}"
+                     Background="Transparent"
+                     VerticalAlignment="Center"
+                     HorizontalContentAlignment="Right"
+                     BorderThickness="0"
+                     FontSize="13"
+                     FontFamily="{DynamicResource MontserratRegular}"
+                     Foreground="#0B0A0A"
+                     Padding="6 0"
+                     Behavior:NumericOnlyBehavior.IsNumericOnly="True"
+                     Behavior:SelectionAllTextOnTabBehavior.SelectAllOnTab="True"/>
 
         </Grid>
     </Border>

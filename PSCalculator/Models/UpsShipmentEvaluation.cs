@@ -1,17 +1,16 @@
 ﻿using PSCalculator.Enums;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Security.Cryptography.X509Certificates;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace PSCalculator.Models
 {
     internal class UpsShipmentEvaluation
     {
         // Calculated Package Size (Sorted: Length >= Width >= Height)
-        public Package Package { get; set; }
+        public int Length { get; set; }
+        public int Width { get; set; }
+        public int Height { get; set; }
+        public string PackageSize => $"{Length} x {Width} x {Height}";
 
 
         // Custom Tolerance & Volume Metrics
@@ -25,6 +24,10 @@ namespace PSCalculator.Models
         // Weight Calculations (in lbs)
         public int RoundedActualWeight { get; set; }
         public int MinimumBillableWeight { get; set; }
+        public int DimWeightDaily { get; set; }
+        public int DimWeightRetail { get; set; }
+        public int FinalBillableWeightDaily { get; set; }
+        public int FinalBillableWeightRetail { get; set; }
 
 
         // UPS Classification & Compliance Flags

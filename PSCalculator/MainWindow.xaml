@@ -9,25 +9,28 @@
         
         Title="Shipsize Calculator" 
         Height="340" Width="560"
-        MinHeight="340" MinWidth="540"
-        MaxWidth="540" MaxHeight="650"
+        MinHeight="340" MinWidth="560"
+        MaxWidth="600" MaxHeight="650"
         WindowStartupLocation="CenterScreen"
         Background="#ECEDF1"
         SizeToContent="Height">
 
-    <Grid Margin="30 0">
+    <Grid Margin="20 0">
 
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-        </Grid.RowDefinitions>
+        <ScrollViewer VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled"
+                      VerticalAlignment="Stretch"
+                      HorizontalAlignment="Stretch">
 
-        <!--Input form for the size and weight of the part to be shipped-->
-        <components:ImputForm Height="320" />
-        
-        <!--Weight and size of the part to be shipped form-->
-        <components:PackageDetails Grid.Row="1"/>
-        
+            <StackPanel Margin="20">
+
+                <!--Imput form-->
+                <components:ImputForm Height="Auto" Margin="0 20 "/>
+
+                <!--Result form-->
+                <ContentControl Height="Auto" Content="{Binding PackageDetails}"/>
+
+            </StackPanel>
+        </ScrollViewer>
     </Grid>
-    
 </Window>

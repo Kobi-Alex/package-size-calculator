@@ -1,16 +1,14 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.ComponentModel;
 
 namespace PSCalculator.Enums
 {
     public enum UpsSurchargeTier
     {
-        Standard,
-        AdditionalHandling,
-        LargePackage,
-        OverMaximumLimits_FreightRequired
+        [Description("Standard")] Standard,
+        [Description("Additional handling")]AdditionalHandling,
+        [Description("Large package")]LargePackage,
+        [Description("Oversize limit ! Freight required")] OverMaximumLimits_FreightRequired
     }
 }

@@ -24,5 +24,6 @@ namespace PSCalculator.Components
         {
             InitializeComponent();
         }
+
     }
 }

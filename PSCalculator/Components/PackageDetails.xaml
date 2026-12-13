@@ -27,7 +27,7 @@
             <!--Box's schima-->
             <Border Grid.Column="0" Margin="0 50">
                 <Image Source="pack://application:,,,/PSCalculator;component/Assets/Images/Box_Model.png" 
-                       Height="130"
+                       Height="125"
                        VerticalAlignment="Center"
                        HorizontalAlignment="Left"/>
             </Border>
@@ -61,27 +61,22 @@
                                 Margin="0">
 
                         <TextBlock Text="package size:" 
-                                   FontSize="10" 
+                                   FontSize="11" 
                                    Foreground="#2E2E2E"
                                    Margin="0 0 0 8"/>
 
-                        <TextBlock Text="package cubic volume:" 
-                                   FontSize="10" 
+                        <TextBlock Text="package volume:" 
+                                   FontSize="11" 
                                    Foreground="#2E2E2E"
                                    Margin="0 0 0 8"/>
 
                         <TextBlock Text="per-side tolerance:" 
-                                   FontSize="10" 
+                                   FontSize="11" 
                                    Foreground="#2E2E2E"
                                    Margin="0 0 0 8"/>
 
                         <TextBlock Text="UPS shipping tier:" 
-                                   FontSize="10" 
-                                   Foreground="#2E2E2E"
-                                   Margin="0 0 0 8"/>
-
-                        <TextBlock Text="additional hundling:" 
-                                   FontSize="10" 
+                                   FontSize="11" 
                                    Foreground="#2E2E2E"
                                    Margin="0 0 0 8"/>
 
@@ -90,33 +85,27 @@
                     <StackPanel Grid.Column="1"
                                 Margin="0,0,20,0">
 
-                        <TextBlock Text="23 x 23 x 23 in" 
-                                   FontSize="10" 
+                        <TextBlock Text="{Binding PackageSize, UpdateSourceTrigger=PropertyChanged}" 
+                                   FontSize="11" 
                                    Foreground="#2E2E2E"
                                    Margin="0 0 0 8"/>
 
-                        <TextBlock Text="1233 cu in" 
-                                   FontSize="10" 
+                        <TextBlock Text="{Binding PackageCubicVolume, UpdateSourceTrigger=PropertyChanged}" 
+                                   FontSize="11" 
                                    Foreground="#2E2E2E"
                                    Margin="0 0 0 8"/>
 
-                        <TextBlock Text="2 in" 
-                                   FontSize="10" 
+                        <TextBlock Text="{Binding PRTolerance, UpdateSourceTrigger=PropertyChanged}" 
+                                   FontSize="11" 
                                    Foreground="#2E2E2E"
                                    Margin="0 0 0 8"/>
-
-                        <TextBlock Text="Large package" 
-                                   FontSize="10" 
+                        
+                        <TextBlock Text="{Binding UPSTier, UpdateSourceTrigger=PropertyChanged}" 
+                                   FontSize="11" 
                                    Foreground="#2E2E2E"
-                                   Margin="0 0 0 8"/>
-
-                        <TextBlock Text="Does not apply" 
-                                   FontSize="10" 
-                                   Foreground="#2E2E2E"
-                                   Margin="0 0 0 8"/>
-
+                                   Margin="0 0 0 8"
+                                   TextWrapping="Wrap"/>
                     </StackPanel>
-
                 </Grid>
             </Grid>
         </Grid>

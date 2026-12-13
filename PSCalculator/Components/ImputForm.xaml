@@ -14,9 +14,9 @@
 
         <Grid.RowDefinitions>
             <!--info-->
-            <RowDefinition Height="0.8*"/>
+            <RowDefinition Height="Auto"/>
             <!--input form-->
-            <RowDefinition Height="2*"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
         <!--#region Information -->
@@ -26,7 +26,8 @@
                    FontFamily="{StaticResource MontserratLight}"
                    Foreground="#2E2E2E"
                    VerticalAlignment="Center"
-                   TextWrapping="Wrap"/>
+                   TextWrapping="Wrap"
+                   Margin="0 0 0 20"/>
         
         <!--#endregion-->
 
@@ -42,44 +43,13 @@
             <Grid Grid.Column="0">
 
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="60"/>
+                    <RowDefinition Height="50"/>
                     <RowDefinition Height="60"/>
                     <RowDefinition Height="60"/>
                 </Grid.RowDefinitions>
 
-                <StackPanel Grid.Row="1" 
-                            Margin="0,0,0,0"
-                            VerticalAlignment="Center">
-
-                    <TextBlock Text="SIZE" 
-                               FontSize="10" 
-                               Foreground="#2E2E2E"
-                               Margin="3,0,0,5"/>
-
-                    <!--Size input-->
-                    <StackPanel Orientation="Horizontal"
-
-                                Height="26"
-                                Margin="0" >
-
-                        <local:UnitInputControl x:Name="LenghtInput" 
-                                                        Unit="in"
-                                                        Width="82"
-                                                        />
-
-                        <local:UnitInputControl x:Name="WidthInput" 
-                                                        Unit="in"
-                                                        Width="82" Margin="14 0"/>
-
-                        <local:UnitInputControl x:Name="HeightInput" 
-                                                        Unit="in"
-                                                        Width="82"/>
-
-                    </StackPanel>
-
-                </StackPanel>
-
-                <!--Weight input-->
+                    
+                <!--Weight input--> 
                 <StackPanel Grid.Row="0" 
                             Margin="0"
                             VerticalAlignment="Center">
@@ -93,19 +63,76 @@
                                             Unit="lb"
                                             Width="82"
                                             HorizontalAlignment="Left"
-                                            Height="26"/>
+                                            Height="26"
+                                            Value="{Binding ActualWeight, Mode=TwoWay}"/>
+
+                </StackPanel>
+                
+                <!--Size input-->
+                <StackPanel Grid.Row="1" 
+                            Margin="0,0,0,0"
+                            VerticalAlignment="Center">
+
+                    <TextBlock Text="SIZE" 
+                               FontSize="10" 
+                               Foreground="#2E2E2E"
+                               Margin="3,0,0,5"/>
+
+                    
+                    <StackPanel Orientation="Horizontal"
+                                Height="26"
+                                Margin="0" >
+
+                        <local:UnitInputControl x:Name="LenghtInput" 
+                                                Unit="in"
+                                                Width="82"
+                                                Value="{Binding ItemDimention1, Mode=TwoWay}"/>
+
+                        <local:UnitInputControl x:Name="WidthInput" 
+                                                Unit="in"
+                                                Width="82" Margin="12 0"
+                                                Value="{Binding ItemDimention2, Mode=TwoWay}"/>
+
+                        <local:UnitInputControl x:Name="HeightInput" 
+                                                Unit="in"
+                                                Width="82"
+                                                Value="{Binding ItemDimention3, Mode=TwoWay}"/>
+
+                    </StackPanel>
                     
                 </StackPanel>
 
-                <Button Grid.Row="2"
-                        Content="Get it"
-                        Height="28"
-                        Style="{StaticResource SubmitButtonStyle}"
-                        FontFamily="{StaticResource MontserratRegular}"
-                        FontSize="14"
-                        Margin="0 20 0 0">
+                
+                <StackPanel Grid.Row="2" Orientation="Horizontal">
+                    
+                    <!--Submit button-->
+                    <Button Content="Get it"
+                            Height="28"
+                            Width="220"
+                            Style="{StaticResource SubmitButtonStyle}"
+                            FontFamily="{StaticResource MontserratRegular}"
+                            FontSize="14"
+                            Margin="0 20 0 0"
+                            Command="{Binding SubmitCommand}" 
+                            IsEnabled="{Binding IsSubmitEnable}">
 
-                </Button>
+                    </Button>
+
+                    <!--Reset button-->
+                    <Button Content="X"
+                            Width="30"
+                            Height="28"
+                            Style="{StaticResource ResetButtonStyle}"
+                            FontFamily="{StaticResource MontserratRegular}"
+                            FontSize="12"
+                            Margin="22 20 0 0"
+                            Command="{Binding ResetCommand}"
+                            HorizontalContentAlignment="Center"
+                            VerticalContentAlignment="Center">
+
+                    </Button>
+
+                </StackPanel>
 
             </Grid>
 
@@ -114,17 +141,12 @@
                 <Image Source="pack://application:,,,/PSCalculator;component/Assets/Images/Item_Model.png" 
                        Height="180"
                        VerticalAlignment="Top"
-                       HorizontalAlignment="Right"/> 
+                       HorizontalAlignment="Right"/>
             </Border>
-            
-            
-            
-            
+
         </Grid>
-
-
+        <!--#endregion-->
         
-
     </Grid>
     
 </UserControl>
