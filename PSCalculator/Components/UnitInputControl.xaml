@@ -47,7 +47,11 @@
             <!--Input Box-->
             <TextBox x:Name="InputBox"
                      Grid.Column="2"
-                     Text="{Binding Value, RelativeSource={RelativeSource AncestorType=UserControl}, UpdateSourceTrigger=LostFocus}"
+                     Text="{Binding Value, 
+                            RelativeSource={RelativeSource AncestorType=UserControl}, 
+                            UpdateSourceTrigger=LostFocus,
+                            StringFormat='{}{0:0.##;;#}'}"
+                     
                      Background="Transparent"
                      VerticalAlignment="Center"
                      HorizontalContentAlignment="Right"

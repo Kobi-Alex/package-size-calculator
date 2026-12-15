@@ -20,6 +20,5 @@ namespace PSCalculator
         {
             InitializeComponent();
         }
-
     }
 }

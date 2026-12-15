@@ -6,6 +6,8 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
+    <StartupObject></StartupObject>
+    <PackageIcon></PackageIcon>
   </PropertyGroup>
 
   <ItemGroup>
@@ -18,6 +20,7 @@
     <None Remove="Assets\Fonts\Montserrat\Montserrat-Thin.ttf" />
     <None Remove="Assets\Images\Box_Model.png" />
     <None Remove="Assets\Images\Item_Model.png" />
+    <None Remove="Assets\Images\ShipSizeCalculator_Logo.ico" />
   </ItemGroup>
 
   <ItemGroup>
@@ -28,6 +31,7 @@
     <Content Include="Assets\Fonts\Montserrat\Montserrat-LightItalic.ttf">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <Content Include="ShipSizeCalculator_Logo.png" />
   </ItemGroup>
 
   <ItemGroup>
@@ -41,6 +45,37 @@
     <Resource Include="Assets\Fonts\Montserrat\Montserrat-Thin.ttf" />
     <Resource Include="Assets\Images\Box_Model.png" />
     <Resource Include="Assets\Images\Item_Model.png" />
+    <Resource Include="Assets\Icons\ShipSizeCalculator_Logo.ico">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </Resource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Properties\Resources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Properties\Settings.Designer.cs">
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Update="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
   </ItemGroup>
 
 </Project>

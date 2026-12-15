@@ -27,7 +27,7 @@
             <!--Box's schima-->
             <Border Grid.Column="0" Margin="0 50">
                 <Image Source="pack://application:,,,/PSCalculator;component/Assets/Images/Box_Model.png" 
-                       Height="125"
+                       Height="123"
                        VerticalAlignment="Center"
                        HorizontalAlignment="Left"/>
             </Border>
@@ -111,14 +111,15 @@
         </Grid>
 
         
-        <TextBlock Grid.Row="1"
-                   Text="*In this case please use calculated UPS shipping type of tier according to package size 23x20x20 in"
+        <!--Shipping recomendetions-->
+        <!--<TextBlock Grid.Row="1"
+                   Text="{Binding }"
                    Margin="20 0"
                    TextWrapping="Wrap"
                    FontFamily="{StaticResource MontserratLight}"
                    FontSize="10">
             
-        </TextBlock>
+        </TextBlock>-->
 
     </Grid>
     

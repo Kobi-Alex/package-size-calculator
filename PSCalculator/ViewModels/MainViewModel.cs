@@ -2,6 +2,7 @@
 using PSCalculator.Commands;
 using PSCalculator.Components;
 using System.Windows.Input;
+using System.Numerics;
 
 namespace PSCalculator.ViewModels
 {
@@ -22,6 +23,7 @@ namespace PSCalculator.ViewModels
         private string _packageCubicVolume = "Not Calculated";
 
         private PackageDetails _packageDetails;
+        private string _listOfTriggeredRules = String.Empty;
 
 
         /// <summary>
@@ -195,6 +197,24 @@ namespace PSCalculator.ViewModels
             ItemDimention2 is > 0 && 
             ItemDimention3 is > 0 && 
             ActualWeight > 0;
+
+
+        /// <summary>
+        /// Gets or sets the list of triggered rules as a string, 
+        /// which represents the rules that were triggered during the package evaluation process.
+        /// </summary>
+        public string ListOfTriggeredRules 
+        {
+            get { return _listOfTriggeredRules; }
+            set 
+            {
+                if (_listOfTriggeredRules != value)
+                {
+                    _listOfTriggeredRules = value;
+                    OnPropertyChanged(nameof(ListOfTriggeredRules));
+                }
+            }
+        }
 
 
         /// <summary>
