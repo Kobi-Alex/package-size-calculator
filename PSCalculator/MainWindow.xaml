@@ -7,7 +7,7 @@
         xmlns:components="clr-namespace:PSCalculator.Components"
         mc:Ignorable="d"
         
-        Title="Shipsize Calculator" 
+        Title="ShipSize Calculator" 
         Icon="pack://application:,,,/PSCalculator;component/Assets/Icons/ShipSizeCalculator_Logo.ico"
         Height="340" Width="560"
         MinHeight="340" MinWidth="560"

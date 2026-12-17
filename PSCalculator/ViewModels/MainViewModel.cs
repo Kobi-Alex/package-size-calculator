@@ -3,6 +3,7 @@ using PSCalculator.Commands;
 using PSCalculator.Components;
 using System.Windows.Input;
 using System.Numerics;
+using System.Net.Http.Headers;
 
 namespace PSCalculator.ViewModels
 {
@@ -22,7 +23,7 @@ namespace PSCalculator.ViewModels
         private string _pRTolerance = "Not Calculated";
         private string _packageCubicVolume = "Not Calculated";
 
-        private PackageDetails _packageDetails;
+        private PackageDetails _packageDetails = null!;
         private string _listOfTriggeredRules = String.Empty;
 
 
