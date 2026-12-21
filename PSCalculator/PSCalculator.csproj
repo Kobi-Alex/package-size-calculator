@@ -9,6 +9,7 @@
     <StartupObject></StartupObject>
     <PackageIcon></PackageIcon>
     <AssemblyName>PSCalculator</AssemblyName>
+    <ApplicationIcon>ShipSizeCalculator_MainLogo.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>
@@ -32,6 +33,7 @@
     <Content Include="Assets\Fonts\Montserrat\Montserrat-LightItalic.ttf">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <Content Include="ShipSizeCalculator_MainLogo.ico" />
   </ItemGroup>
 
   <ItemGroup>
