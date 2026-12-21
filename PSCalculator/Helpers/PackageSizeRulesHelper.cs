@@ -43,25 +43,31 @@ namespace PSCalculator.Helpers
                 //   - Volume >= 17,280 in³    -> 2.0" per side
 
                 double sideTolerance = 0.0;
+                int weightTolerance = 0;
 
                 if (rawVolume < 1728.0)
                 {
                     sideTolerance = 0.5;
+                    weightTolerance = 1;
                 }
                 else if (rawVolume < 10368.0)
                 {
                     sideTolerance = 1.0;
+                    weightTolerance = 2;
                 }
                 else if (rawVolume < 17280.0)
                 {
                     sideTolerance = 1.5;
+                    weightTolerance = 4;
                 }
                 else
                 {
                     sideTolerance = 2.0;
+                    weightTolerance = 7;
                 }
 
                 result.AppliedSideTolerance = sideTolerance;
+                result.CalculatedGrossWeight = (int)Math.Ceiling(actualWeight + weightTolerance - epsilon);
 
 
                 // 3. Add tolerance to BOTH sides (2 * tolerance) then round UP to whole inches per UPS
@@ -185,23 +191,23 @@ namespace PSCalculator.Helpers
                 // 9. Assign Final Surcharge Tier & Enforce Minimum Billable Weights
                 if (isOverMax)
                 {
-                    result.SurchargeTier = UpsSurchargeTier.OverMaximumLimits_FreightRequired;
+                    result.SurchargeTier = "Oversize limit!";
                     result.MinimumBillableWeight = result.RoundedActualWeight;
                 }
                 else if (isLargePackage)
                 {
-                    result.SurchargeTier = UpsSurchargeTier.LargePackage;
+                    result.SurchargeTier = "Large package";
                     result.MinimumBillableWeight = 90; // UPS enforces 90 lb minimum on Large Packages
                 }
                 else if (isAdditionalHandling)
                 {
-                    result.SurchargeTier = UpsSurchargeTier.AdditionalHandling;
+                    result.SurchargeTier = "Additional handling";
                     // UPS enforces 40 lb minimum when AHS is triggered by dimensions/volume
                     result.MinimumBillableWeight = triggersDimMinWeight ? 40 : 0;
                 }
                 else
                 {
-                    result.SurchargeTier = UpsSurchargeTier.Standard;
+                    result.SurchargeTier = "Standard";
                     result.MinimumBillableWeight = 0;
                 }
 

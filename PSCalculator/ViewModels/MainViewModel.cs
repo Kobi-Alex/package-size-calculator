@@ -2,8 +2,7 @@
 using PSCalculator.Commands;
 using PSCalculator.Components;
 using System.Windows.Input;
-using System.Numerics;
-using System.Net.Http.Headers;
+using System.Windows.Controls;
 
 namespace PSCalculator.ViewModels
 {
@@ -12,19 +11,21 @@ namespace PSCalculator.ViewModels
         /// <summary>
         /// properties for item dimensions and actual weight, with change notification.
         /// </summary>
-
         private double _itemDimention1;
         private double _itemDimention2;
         private double _itemDimention3;
         private double _actualWeight;
 
         private string _UPSTier = "Not Calculated";
+        private string _packageWeight = "Not Calculated";
         private string _packageSize = "Not Calculated";
         private string _pRTolerance = "Not Calculated";
         private string _packageCubicVolume = "Not Calculated";
 
         private PackageDetails _packageDetails = null!;
         private string _listOfTriggeredRules = String.Empty;
+
+        private bool _isSubmitEnabled;
 
 
         /// <summary>
@@ -39,14 +40,14 @@ namespace PSCalculator.ViewModels
         /// </summary>
         public double ItemDimention1
         {
-            get { return _itemDimention1; }
+            get {return _itemDimention1; }
             set
             {
                 if (_itemDimention1 != value)
                 {
                     _itemDimention1 = value;
                     OnPropertyChanged(nameof(ItemDimention1));
-                    OnPropertyChanged(nameof(IsSubmitEnable));
+                    CheckAll(); 
                 }
             }
         }
@@ -56,14 +57,17 @@ namespace PSCalculator.ViewModels
         /// </summary>
         public double ItemDimention2
         {
-            get { return _itemDimention2; }
+            get 
+            {
+                return (double)_itemDimention2; 
+            }
             set
             {
                 if (_itemDimention2 != value)
                 {
                     _itemDimention2 = value;
+                    CheckAll();
                     OnPropertyChanged(nameof(ItemDimention2));
-                    OnPropertyChanged(nameof(IsSubmitEnable));
                 }
             }
         }
@@ -73,13 +77,16 @@ namespace PSCalculator.ViewModels
         /// </summary>
         public double ItemDimention3
         {
-            get { return _itemDimention3; }
+            get 
+            {
+                return (double)_itemDimention3; 
+            }
             set
             {
                 if (_itemDimention3 != value)
                 {
                     _itemDimention3 = value;
-                    OnPropertyChanged(nameof(IsSubmitEnable));
+                    CheckAll();
                     OnPropertyChanged(nameof(ItemDimention3));
                 }
             }
@@ -91,18 +98,20 @@ namespace PSCalculator.ViewModels
         /// </summary>
         public double ActualWeight
         {
-            get { return _actualWeight; }
+            get 
+            { 
+                return (double)_actualWeight; 
+            }
             set
             {
                 if (_actualWeight != value)
                 {
                     _actualWeight = value;
+                    CheckAll();
                     OnPropertyChanged(nameof(ActualWeight));
-                    OnPropertyChanged(nameof(IsSubmitEnable));
                 }
             }
         }
-
 
 
         // Calculated package Properties for results display, with change notification.
@@ -123,6 +132,23 @@ namespace PSCalculator.ViewModels
                 }
             }
         }
+
+        /// <summary>
+        /// Gets or sets the calculated package size as a string in the format "Length x Width x Height".
+        /// </summary>
+        public string PackageWeight
+        {
+            get { return _packageWeight; }
+            set
+            {
+                if (_packageWeight!= value)
+                {
+                    _packageWeight = value;
+                    OnPropertyChanged(nameof(PackageWeight));
+                }
+            }
+        }
+
 
         /// <summary>
         /// Gets or sets the calculated package size as a string in the format "Length x Width x Height".
@@ -190,13 +216,26 @@ namespace PSCalculator.ViewModels
 
 
         /// <summary>
-        /// Gets a value indicating whether the Submit button should be 
+        ///  Gets a value indicating whether the Submit button should be 
         /// enabled based on the validity of the input dimensions and weight.
         /// </summary>
-        public bool IsSubmitEnable => 
-            ItemDimention1 is > 0 && 
-            ItemDimention2 is > 0 && 
-            ItemDimention3 is > 0 && 
+        public bool IsSubmitEnabled
+        {
+            get => _isSubmitEnabled;
+            set 
+            {
+                _isSubmitEnabled = value; 
+                OnPropertyChanged();
+            }
+        }
+
+        /// <summary>
+        /// Checks whether all required input fields (item dimensions and actual weight) have valid values greater than zero.
+        /// </summary>
+        private void CheckAll() =>
+            IsSubmitEnabled = ItemDimention1 is > 0 &&
+            ItemDimention2 is > 0 &&
+            ItemDimention3 is > 0 &&
             ActualWeight > 0;
 
 
@@ -229,4 +268,3 @@ namespace PSCalculator.ViewModels
         }
     }
 }
-

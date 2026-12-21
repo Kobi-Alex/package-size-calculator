@@ -9,6 +9,6 @@ namespace PSCalculator.Enums
         [Description("Standard")] Standard,
         [Description("Additional handling")]AdditionalHandling,
         [Description("Large package")]LargePackage,
-        [Description("Oversize limit ! Freight required")] OverMaximumLimits_FreightRequired
+        [Description("Oversize limit!")] OverMaximumLimits_FreightRequired
     }
 }

@@ -19,6 +19,7 @@ namespace PSCalculator.Commands
             _viewModel.ItemDimention3 = 0;
             _viewModel.ActualWeight = 0;
 
+            _viewModel.PackageWeight = "Not Calculated";
             _viewModel.UPSTier = "Not Calculated";
             _viewModel.PackageSize = "Not Calculated";
             _viewModel.PRTolerance = "Not Calculated";

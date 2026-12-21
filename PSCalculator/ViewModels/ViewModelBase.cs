@@ -1,5 +1,6 @@
 ﻿using System;
 using System.ComponentModel;
+using System.Runtime.CompilerServices;
 
 
 namespace PSCalculator.ViewModels
@@ -11,9 +12,9 @@ namespace PSCalculator.ViewModels
     {
         public event PropertyChangedEventHandler? PropertyChanged;
 
-        protected void OnPropertyChanged(string? propertyName)
+        protected void OnPropertyChanged([CallerMemberName] string? p = null)
         {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(p));
         }
 
         public virtual void Dispose() { }

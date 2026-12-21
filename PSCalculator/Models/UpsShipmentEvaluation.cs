@@ -23,6 +23,7 @@ namespace PSCalculator.Models
 
         // Weight Calculations (in lbs)
         public int RoundedActualWeight { get; set; }
+        public int CalculatedGrossWeight  { get; set; }
         public int MinimumBillableWeight { get; set; }
         public int DimWeightDaily { get; set; }
         public int DimWeightRetail { get; set; }
@@ -31,7 +32,7 @@ namespace PSCalculator.Models
 
 
         // UPS Classification & Compliance Flags
-        public UpsSurchargeTier SurchargeTier { get; set; }
+        public string? SurchargeTier { get; set; }
         public bool RequiresHeavyPackageLabel { get; set; } // > 70 lbs rule
         public List<string> TriggeredRules { get; set; } = new List<string>();
 

@@ -27,7 +27,7 @@
             <!--Box's schima-->
             <Border Grid.Column="0" Margin="0 50">
                 <Image Source="pack://application:,,,/PSCalculator;component/Assets/Images/Box_Model.png" 
-                       Height="123"
+                       Height="130"
                        VerticalAlignment="Center"
                        HorizontalAlignment="Left"/>
             </Border>
@@ -45,7 +45,7 @@
                 <TextBlock Grid.Row="0"
                            Margin="0 20 0 30"
                            Text="Calculated package"
-                           FontSize="16"
+                           FontSize="17"
                            FontFamily="{StaticResource MontserratLight}">
 
                 </TextBlock>
@@ -60,23 +60,29 @@
                     <StackPanel Grid.Column="0"
                                 Margin="0">
 
-                        <TextBlock Text="package size:" 
-                                   FontSize="11" 
+                        <TextBlock Text="package weight:" 
+                                   FontSize="12" 
                                    Foreground="#2E2E2E"
                                    Margin="0 0 0 8"/>
 
+                        <TextBlock Text="package size:" 
+                                   FontSize="12" 
+                                   Foreground="#2E2E2E"
+                                   Margin="0 0 0 8"/>
+
+
                         <TextBlock Text="package volume:" 
-                                   FontSize="11" 
+                                   FontSize="12" 
                                    Foreground="#2E2E2E"
                                    Margin="0 0 0 8"/>
 
                         <TextBlock Text="per-side tolerance:" 
-                                   FontSize="11" 
+                                   FontSize="12" 
                                    Foreground="#2E2E2E"
                                    Margin="0 0 0 8"/>
 
                         <TextBlock Text="UPS shipping tier:" 
-                                   FontSize="11" 
+                                   FontSize="12" 
                                    Foreground="#2E2E2E"
                                    Margin="0 0 0 8"/>
 
@@ -85,26 +91,44 @@
                     <StackPanel Grid.Column="1"
                                 Margin="0,0,20,0">
 
+                        <TextBlock Text="{Binding PackageWeight, UpdateSourceTrigger=PropertyChanged}" 
+                                   FontSize="12" 
+                                   Foreground="#2E2E2E"
+                                   Margin="0 0 0 8"/>
+
                         <TextBlock Text="{Binding PackageSize, UpdateSourceTrigger=PropertyChanged}" 
-                                   FontSize="11" 
+                                   FontSize="12" 
                                    Foreground="#2E2E2E"
                                    Margin="0 0 0 8"/>
 
                         <TextBlock Text="{Binding PackageCubicVolume, UpdateSourceTrigger=PropertyChanged}" 
-                                   FontSize="11" 
+                                   FontSize="12" 
                                    Foreground="#2E2E2E"
                                    Margin="0 0 0 8"/>
 
                         <TextBlock Text="{Binding PRTolerance, UpdateSourceTrigger=PropertyChanged}" 
-                                   FontSize="11" 
+                                   FontSize="12" 
                                    Foreground="#2E2E2E"
                                    Margin="0 0 0 8"/>
-                        
+
                         <TextBlock Text="{Binding UPSTier, UpdateSourceTrigger=PropertyChanged}" 
-                                   FontSize="11" 
-                                   Foreground="#2E2E2E"
+                                   FontSize="12" 
                                    Margin="0 0 0 8"
-                                   TextWrapping="Wrap"/>
+                                   TextWrapping="Wrap">
+
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Foreground" Value="#2E2E2E"/>
+                                    <Setter Property="FontFamily" Value="{StaticResource MontserratRegular}"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding UPSTier}" Value="Oversize limit!">
+                                            <Setter Property="Foreground" Value="Red"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+
+                        </TextBlock>
                     </StackPanel>
                 </Grid>
             </Grid>
